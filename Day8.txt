@@ -1,0 +1,60 @@
+TABLE: customer
+
+
+CREATE TABLE sales (
+    customer_id INT,
+    amount INT
+);
+
+INSERT INTO sales (customer_id, amount) VALUES
+(1, 1000),
+(1, 2000),
+(2, 7000);
+
+
+TASK: find the total amount must be garter then 2500 in cutomer table
+
+ANS: WITH cte AS (
+     SELECT 
+        customer_id,
+        SUM(amount) AS total_amount
+     FROM customer
+     GROUP BY customer_id
+   )
+
+    SELECT *
+    FROM cte
+    WHERE total_amount > 2500;
+____________________________________________________________________________________________
+TABLE2:employees
+
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50),
+    department VARCHAR(20),
+    salary INT
+);
+
+INSERT INTO employees (employee_id, employee_name, department, salary) VALUES
+(1, 'Ravi', 'IT', 50000),
+(2, 'Sita', 'HR', 40000),
+(3, 'Arjun', 'IT', 70000),
+(4, 'Meena', 'HR', 60000),
+(5, 'Kiran', 'IT', 45000);
+
+TASK:Find employees whose salary is greater than the average salary of all employees using CTE.
+
+ANS: WITH avg_salary_cte AS (
+     SELECT AVG(salary) AS avg_salary
+     FROM employees
+    )
+
+    SELECT 
+    employee_id,
+    employee_name,
+    salary
+  FROM employees
+  WHERE salary > (
+    SELECT avg_salary
+    FROM avg_salary_cte
+  );
